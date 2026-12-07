@@ -4,10 +4,9 @@ import {
   updateAdminPassword,
   verifyAdminPassword,
 } from "@/shared/server/auth";
-import { getDataDir } from "@/shared/server/storage";
 
 export async function POST(req: NextRequest) {
-  if (!isAdminRequest(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json(
       { error: "Unauthorized. Admin sign-in required." },
       { status: 401 },
@@ -27,8 +26,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const dataDir = getDataDir();
-    const valid = await verifyAdminPassword(dataDir, currentPassword);
+    const valid = await verifyAdminPassword(currentPassword);
     if (!valid) {
       return NextResponse.json(
         { error: "Current password is incorrect." },
@@ -36,7 +34,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await updateAdminPassword(dataDir, newPassword);
+    await updateAdminPassword(newPassword);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Password update error:", err);

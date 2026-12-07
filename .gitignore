@@ -1,10 +1,10 @@
 node_modules
 .next
+.open-next
+.wrangler
 out
 .env
 .env*.local
-data/portfolio.json
-data/messages.json
-data/auth.json
+.dev.vars
 .DS_Store
 next-env.d.ts

@@ -1,47 +1,53 @@
 # MURAD-OS 98 — Personal Portfolio (`murad-dev.com`)
 
-Interactive Neo-Win98 / Minimalist Retro OS personal portfolio built with **Next.js 16.5 (App Router)**, React 19, TypeScript, Tailwind CSS v4, Zustand, and Web Audio API.
+Interactive Neo-Win98 / Minimalist Retro OS personal portfolio built with **Next.js 16.5 (App Router)**, React 19, TypeScript, Tailwind CSS v4, Zustand, Web Audio API, and deployed on **Cloudflare Workers + Cloudflare KV** via `@opennextjs/cloudflare`.
 
 ## Architecture
 
 - **Unified Full-Stack Next.js App Router (`src/app/`)**:
   - `/` ([page.tsx](src/app/page.tsx)): Server-rendered public Neo-Win98 Desktop OS (no admin entry points exposed on the desktop).
-  - `/admin` ([admin/page.tsx](src/app/admin/page.tsx)): Private, `noindex`-tagged Admin Control Panel (`REGEDIT_ADMIN.EXE`) protected by HMAC-signed `HttpOnly` sessions.
-  - `src/app/api/**`: Full-stack Route Handlers (`/api/portfolio`, `/api/portfolio/reset`, `/api/auth/*`, `/api/messages`, `/api/health`) backed by atomic JSON storage in `DATA_DIR`.
+  - `/admin` ([admin/page.tsx](src/app/admin/page.tsx)): Private, `noindex`-tagged Admin Control Panel (`REGEDIT_ADMIN.EXE`) protected by Web Crypto HMAC-signed `HttpOnly` sessions.
+  - `src/app/api/**`: Edge/Workers-compatible Route Handlers (`/api/portfolio`, `/api/portfolio/reset`, `/api/auth/*`, `/api/messages`, `/api/health`) backed by **Cloudflare KV** (`PORTFOLIO_KV`) and PBKDF2-SHA256 password hashing.
 - **Feature Modules (`src/modules/`)**:
   - `window-manager`: Draggable & resizable windows, z-index focus, minimize/maximize/restore.
   - `portfolio`: `MURAD.EXE` (System & Resume) + `C:\Projects` Explorer featuring **brick-world** (`brick.murad-dev.com`), **scentology.az**, **ABB Bank (`abb-bank.az`)**, **Kalee**, **Otomall**, **Nool Customer**, and **Nool Driver**.
   - `terminal`: Interactive MS-DOS prompt (`COMMAND.COM`) with virtual FS, history, tab autocomplete, `ping`, and synth control.
   - `synth`: Pure Web Audio API procedural lo-fi beat & synth deck (`LOFI_SYNTH.EXE`) with `<canvas>` spectrum visualizer.
-  - `contact`: `OUTLOOK98.EXE` visitor mailer saving directly to the Admin Inbox.
+  - `contact`: `OUTLOOK98.EXE` visitor mailer saving directly to the Admin Inbox in KV.
   - `admin`: Full CMS editor for Profile, Projects, Experience, Education, Skills, Languages, OS Theme, Visitor Inbox, JSON export/import, and password management.
 
 ## Local Development
 
 ```bash
-cp .env.example .env
+cp .env.example .dev.vars
 pnpm install
 pnpm run dev
 ```
 
 - Public Desktop: `http://localhost:3000`
-- Private Admin Panel: `http://localhost:3000/admin` (default dev password in `.env.example` is `murad98` — set `ADMIN_PASSWORD` and `AUTH_SECRET` in production!)
+- Private Admin Panel: `http://localhost:3000/admin` (default dev password is `murad98` — change `ADMIN_PASSWORD` and `AUTH_SECRET` before deploying!).
+- Local Cloudflare Workers Preview: `pnpm run preview`
 
-## Railway + Cloudflare Deployment (`murad-dev.com` & `brick.murad-dev.com`)
+## Deploying to Cloudflare Workers (`murad-dev.com` & `brick.murad-dev.com`)
 
-### 1. Deploy Next.js App on Railway
-1. Push this repository to GitHub and create a Railway service from the repo.
-2. Add a **Railway Volume** mounted at `/data` so Admin Panel edits and visitor messages persist across deployments.
-3. Set Railway Environment Variables:
-   - `DATA_DIR=/data`
-   - `ADMIN_PASSWORD=<your-strong-password>`
-   - `AUTH_SECRET=<long-random-64-char-secret>`
-4. Railway uses `railway.json` automatically (`pnpm install --frozen-lockfile && pnpm run build`, start `pnpm start`, healthcheck `/api/health`).
-5. Under Railway **Settings → Networking → Custom Domain**, add `murad-dev.com` and copy the provided CNAME target.
-
-### 2. Configure Cloudflare DNS
-In Cloudflare DNS for `murad-dev.com`:
-1. **Main Portfolio (`murad-dev.com`)**:
-   - Add a `CNAME` record: Name `@`, Target `<your-railway-domain>.up.railway.app`, Proxy status **Proxied** (SSL mode: **Full (strict)**).
-2. **brick-world Subdomain (`brick.murad-dev.com`)**:
-   - In Cloudflare Dashboard → **Workers & Pages** → select your `brick-earth` Worker → **Settings → Domains & Routes → Add → Custom Domain** → enter `brick.murad-dev.com`.
+1. **Authenticate Wrangler** (if not already logged in):
+   ```bash
+   pnpm exec wrangler login
+   ```
+2. **Create the KV Namespace** for portfolio edits, admin password hash, and visitor messages:
+   ```bash
+   pnpm exec wrangler kv namespace create PORTFOLIO_KV
+   ```
+   Copy the returned `id` into `wrangler.jsonc` under `kv_namespaces[0].id`.
+3. **Set Production Secrets** (never commit these):
+   ```bash
+   pnpm exec wrangler secret put ADMIN_PASSWORD
+   pnpm exec wrangler secret put AUTH_SECRET
+   ```
+4. **Build & Deploy**:
+   ```bash
+   pnpm run deploy
+   ```
+5. **Attach Your Domains in Cloudflare Dashboard**:
+   - **Main Portfolio (`murad-dev.com`)**: Cloudflare Dashboard → **Workers & Pages** → `murad-os-portfolio` → **Settings → Domains & Routes → Add → Custom Domain** → `murad-dev.com` (and optionally `www.murad-dev.com`).
+   - **brick-world (`brick.murad-dev.com`)**: Select your `brick-earth` Worker → **Settings → Domains & Routes → Add → Custom Domain** → `brick.murad-dev.com`.

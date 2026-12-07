@@ -6,7 +6,7 @@ export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
-  if (!isAdminRequest(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json(
       { error: "Unauthorized. Admin sign-in required." },
       { status: 401 },
@@ -31,7 +31,7 @@ export async function DELETE(
   req: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
-  if (!isAdminRequest(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json(
       { error: "Unauthorized. Admin sign-in required." },
       { status: 401 },

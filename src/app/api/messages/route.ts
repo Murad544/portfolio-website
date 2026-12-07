@@ -5,7 +5,7 @@ import { appendMessage, readMessages } from "@/shared/server/storage";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
-  if (!isAdminRequest(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json(
       { error: "Unauthorized. Admin sign-in required." },
       { status: 401 },

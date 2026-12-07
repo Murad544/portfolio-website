@@ -6,6 +6,10 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
+    "preview": "pnpm run cf:build && opennextjs-cloudflare preview",
+    "deploy": "pnpm run cf:build && opennextjs-cloudflare deploy",
+    "cf:build": "pnpm run build && opennextjs-cloudflare build --skipNextBuild",
+    "cf:typegen": "wrangler types --env-interface CloudflareEnv",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -18,11 +22,18 @@
     "zustand": "^5.0.2"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "@tailwindcss/postcss": "^4.0.0",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "tailwindcss": "^4.0.0",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "wrangler": "^4.171.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "workerd"
+    ]
   }
 }

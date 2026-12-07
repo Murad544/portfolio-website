@@ -3,7 +3,7 @@ import { isAdminRequest } from "@/shared/server/auth";
 import { resetPortfolio } from "@/shared/server/storage";
 
 export async function POST(req: NextRequest) {
-  if (!isAdminRequest(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json(
       { error: "Unauthorized. Admin sign-in required." },
       { status: 401 },

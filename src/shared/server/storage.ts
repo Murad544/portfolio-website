@@ -1,37 +1,26 @@
-import fsPromises from "node:fs/promises";
-import path from "node:path";
 import seedJson from "../../../shared-data/defaultPortfolio.json";
 import type { IContactMessage, IPortfolioData } from "@/shared/types";
+import { kvGetText, kvPutText } from "./cloudflareEnv";
 
-export function getDataDir(): string {
-  return path.resolve(
-    /*turbopackIgnore: true*/
-    process.env.DATA_DIR ||
-      path.join(/*turbopackIgnore: true*/ process.cwd(), "data"),
-  );
-}
-
-async function atomicWriteJson(filePath: string, data: unknown): Promise<void> {
-  await fsPromises.mkdir(path.dirname(filePath), { recursive: true });
-  const tmpPath = `${filePath}.${Date.now()}.tmp`;
-  await fsPromises.writeFile(tmpPath, JSON.stringify(data, null, 2), "utf8");
-  await fsPromises.rename(tmpPath, filePath);
-}
+const PORTFOLIO_KV_KEY = "murad_os:portfolio";
+const MESSAGES_KV_KEY = "murad_os:messages";
 
 export function getDefaultPortfolio(): IPortfolioData {
   return structuredClone(seedJson) as IPortfolioData;
 }
 
 export async function readPortfolio(): Promise<IPortfolioData> {
-  const portfolioPath = path.join(getDataDir(), "portfolio.json");
-  try {
-    const raw = await fsPromises.readFile(portfolioPath, "utf8");
-    return JSON.parse(raw) as IPortfolioData;
-  } catch {
-    const seed = getDefaultPortfolio();
-    await atomicWriteJson(portfolioPath, seed);
-    return seed;
+  const raw = await kvGetText(PORTFOLIO_KV_KEY);
+  if (raw) {
+    try {
+      return JSON.parse(raw) as IPortfolioData;
+    } catch {
+      // Seed cleanly if KV entry is malformed
+    }
   }
+  const seed = getDefaultPortfolio();
+  await kvPutText(PORTFOLIO_KV_KEY, JSON.stringify(seed));
+  return seed;
 }
 
 export function validatePortfolioPayload(payload: unknown): string | null {
@@ -66,12 +55,11 @@ export function validatePortfolioPayload(payload: unknown): string | null {
 export async function writePortfolio(
   payload: IPortfolioData,
 ): Promise<IPortfolioData> {
-  const portfolioPath = path.join(getDataDir(), "portfolio.json");
   const nextData: IPortfolioData = {
     ...payload,
     updatedAt: new Date().toISOString(),
   };
-  await atomicWriteJson(portfolioPath, nextData);
+  await kvPutText(PORTFOLIO_KV_KEY, JSON.stringify(nextData));
   return nextData;
 }
 
@@ -80,9 +68,9 @@ export async function resetPortfolio(): Promise<IPortfolioData> {
 }
 
 export async function readMessages(): Promise<IContactMessage[]> {
-  const messagesPath = path.join(getDataDir(), "messages.json");
+  const raw = await kvGetText(MESSAGES_KV_KEY);
+  if (!raw) return [];
   try {
-    const raw = await fsPromises.readFile(messagesPath, "utf8");
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? (parsed as IContactMessage[]) : [];
   } catch {
@@ -96,7 +84,6 @@ export async function appendMessage(input: {
   subject?: string;
   body: string;
 }): Promise<IContactMessage> {
-  const messagesPath = path.join(getDataDir(), "messages.json");
   const current = await readMessages();
   const entry: IContactMessage = {
     id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -108,7 +95,7 @@ export async function appendMessage(input: {
     createdAt: new Date().toISOString(),
   };
   const updated = [entry, ...current].slice(0, 200);
-  await atomicWriteJson(messagesPath, updated);
+  await kvPutText(MESSAGES_KV_KEY, JSON.stringify(updated));
   return entry;
 }
 
@@ -116,17 +103,15 @@ export async function markMessageRead(
   id: string,
   read: boolean,
 ): Promise<IContactMessage[]> {
-  const messagesPath = path.join(getDataDir(), "messages.json");
   const current = await readMessages();
   const updated = current.map((m) => (m.id === id ? { ...m, read } : m));
-  await atomicWriteJson(messagesPath, updated);
+  await kvPutText(MESSAGES_KV_KEY, JSON.stringify(updated));
   return updated;
 }
 
 export async function deleteMessage(id: string): Promise<IContactMessage[]> {
-  const messagesPath = path.join(getDataDir(), "messages.json");
   const current = await readMessages();
   const updated = current.filter((m) => m.id !== id);
-  await atomicWriteJson(messagesPath, updated);
+  await kvPutText(MESSAGES_KV_KEY, JSON.stringify(updated));
   return updated;
 }

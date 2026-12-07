@@ -4,12 +4,11 @@ import {
   signSessionToken,
   verifyAdminPassword,
 } from "@/shared/server/auth";
-import { getDataDir } from "@/shared/server/storage";
 
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json().catch(() => ({}))) as { password?: unknown };
-    const valid = await verifyAdminPassword(getDataDir(), body.password);
+    const valid = await verifyAdminPassword(body.password);
     if (!valid) {
       return NextResponse.json(
         { error: "Invalid administrator password." },
@@ -17,7 +16,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const token = signSessionToken();
+    const token = await signSessionToken();
     const res = NextResponse.json({ ok: true, authenticated: true });
     attachSessionCookie(req, res, token);
     return res;

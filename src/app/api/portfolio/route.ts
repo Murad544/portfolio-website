@@ -23,7 +23,7 @@ export async function GET() {
 }
 
 export async function PUT(req: NextRequest) {
-  if (!isAdminRequest(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json(
       { error: "Unauthorized. Admin sign-in required." },
       { status: 401 },

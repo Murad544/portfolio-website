@@ -1,0 +1,278 @@
+{
+  "profile": {
+    "name": "Murad Bayramov",
+    "handle": "muad544",
+    "title": "Front End Engineer",
+    "tagline": "Neo-Retro Web Architect · React, TypeScript & Full-Stack Systems",
+    "location": "Baku, Azerbaijan",
+    "availability": "Open to Selective Consulting & Engineering",
+    "summary": "Frontend Engineer with nearly 5 years of experience in React and JavaScript/TypeScript, with additional experience in React Native and full-stack development. Skilled in building scalable web and mobile applications, REST APIs, and database-driven systems.",
+    "email": "murad.bayramov259@gmail.com",
+    "phone": "(+994) 50-670-20-64",
+    "github": "https://github.com/muad544",
+    "linkedin": "https://www.linkedin.com/in/murad-bayramov",
+    "domain": "murad-dev.com",
+    "avatarBadge": "SYS_DEV_98"
+  },
+  "projects": [
+    {
+      "id": "proj-brick-world",
+      "slug": "brick-world",
+      "name": "brick-world",
+      "url": "https://brick.murad-dev.com",
+      "fallbackUrl": "https://brick-earth.murad-bayramov259-f93.workers.dev/",
+      "category": "Creative",
+      "status": "LIVE",
+      "featured": true,
+      "year": "2026",
+      "role": "Creator & Full-Stack Engineer",
+      "shortDescription": "Interactive 3D brick-building world deployed on Cloudflare Workers & brick.murad-dev.com.",
+      "description": "An interactive creative brick-world experience engineered for playful spatial building on the web, hosted on Cloudflare Workers and mapped to brick.murad-dev.com.",
+      "techStack": [
+        "React",
+        "TypeScript",
+        "WebGL / 3D",
+        "Cloudflare Workers"
+      ],
+      "highlights": [
+        "Custom interactive brick-world builder & studio workflows",
+        "Edge-deployed on Cloudflare Workers (preview at brick-earth.murad-bayramov259-f93.workers.dev)",
+        "Primary custom subdomain ready at brick.murad-dev.com"
+      ],
+      "icon": "brick",
+      "accentColor": "#b45309"
+    },
+    {
+      "id": "proj-scentology",
+      "slug": "scentology-az",
+      "name": "scentology.az",
+      "url": "https://scentology.az",
+      "fallbackUrl": "",
+      "category": "Web",
+      "status": "LIVE",
+      "featured": true,
+      "year": "2025",
+      "role": "Lead Frontend Engineer",
+      "shortDescription": "Modern fragrance commerce & brand showcase experience for Azerbaijan.",
+      "description": "Digital storefront and curated fragrance discovery experience for Scentology Azerbaijan, designed with crisp editorial presentation, fast client navigation, and responsive commerce flows.",
+      "techStack": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "highlights": [
+        "Editorial fragrance catalog and brand storytelling UI",
+        "Performance-tuned responsive storefront experience",
+        "Seamless product discovery and inquiry flows"
+      ],
+      "icon": "sparkles",
+      "accentColor": "#0f766e"
+    },
+    {
+      "id": "proj-abb-bank",
+      "slug": "abb-bank",
+      "name": "ABB Bank (abb-bank.az)",
+      "url": "https://abb-bank.az/",
+      "fallbackUrl": "",
+      "category": "Enterprise",
+      "status": "LIVE",
+      "featured": true,
+      "year": "2024–Present",
+      "role": "Leading Front End Developer",
+      "shortDescription": "Dynamic public banking platform & micro-frontend ecosystem at International Bank of Azerbaijan.",
+      "description": "Leading frontend architecture at International Bank of Azerbaijan across internal banking applications, micro-frontends, and the fully dynamic Strapi-powered public website.",
+      "techStack": [
+        "React",
+        "TypeScript",
+        "Micro-Frontends",
+        "Strapi CMS",
+        "Jest"
+      ],
+      "highlights": [
+        "Built fully dynamic Strapi CMS-powered public website",
+        "Architected features across micro-frontend internal banking apps",
+        "Documented Strapi components in Figma with UI/UX for marketing",
+        "Expanded automated unit test coverage across core banking modules"
+      ],
+      "icon": "bank",
+      "accentColor": "#1d4ed8"
+    },
+    {
+      "id": "proj-kalee",
+      "slug": "kalee",
+      "name": "Kalee",
+      "url": "https://www.producthunt.com/products/kalee",
+      "fallbackUrl": "",
+      "category": "Web",
+      "status": "LIVE",
+      "featured": false,
+      "year": "2024",
+      "role": "Frontend / Product Engineer",
+      "shortDescription": "Product Hunt featured web product.",
+      "description": "Product Hunt launched application featuring clean modern web UX and interactive user workflows.",
+      "techStack": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "GraphQL"
+      ],
+      "highlights": [
+        "Featured on Product Hunt",
+        "Modular component system and responsive UX"
+      ],
+      "icon": "globe",
+      "accentColor": "#ea580c"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-mod",
+      "company": "The Ministry of Defence Industry of the Republic of Azerbaijan",
+      "role": "Full stack engineer",
+      "period": "April. 2026 - Present",
+      "location": "Baku, Azerbaijan",
+      "current": true,
+      "bullets": [
+        "As part of my mandatory military service"
+      ]
+    },
+    {
+      "id": "exp-iba",
+      "company": "International Bank of Azerbaijan",
+      "role": "Leading Front end developer",
+      "period": "May. 2024 - Present",
+      "location": "Baku, Azerbaijan",
+      "current": true,
+      "bullets": [
+        "Worked on internal bank application to implement new features",
+        "Utilized micro-frontend closely",
+        "Improved unit test coverage in several projects",
+        "Used Strapi (CMS tool) to create fully dynamic public website",
+        "Worked with UI/UX team to create documentation for Strapi components in Figma file for marketing team"
+      ]
+    },
+    {
+      "id": "exp-ferrum",
+      "company": "Ferrum Capital",
+      "role": "Front end developer",
+      "period": "Nov. 2021 - Apr. 2024",
+      "location": "Baku, Azerbaijan",
+      "current": false,
+      "bullets": [
+        "Designed and developed responsive, visually appealing, and user-friendly user interfaces (UI)",
+        "Optimized website performance by conducting thorough code reviews and implementing best practices, resulting in a 40% reduction in load",
+        "Collaborated with cross-functional teams to design and execute UI/UX improvements, resulting in a 20% increase in user engagement and a 15% decrease in bounce rate",
+        "Developed one internal mobile application with React Native",
+        "Optimized web applications for speed and performance",
+        "Consumed and displayed data from RESTful APIs",
+        "Integrated and configured analytics tools (e.g., Google Analytics) to track user behavior and site performance",
+        "Overall worked on 15+ internal projects (mostly CRMs, ERPs, and admin panels)"
+      ]
+    },
+    {
+      "id": "exp-freelance",
+      "company": "Freelance",
+      "role": "Mobile / Web developer",
+      "period": "Jun 2023 - March 2024",
+      "location": "Remote",
+      "current": false,
+      "bullets": [
+        "Developed cross-platform mobile applications using React Native",
+        "Built reusable and modular UI components in React Native",
+        "Integrated third-party libraries and packages for various functionalities",
+        "Used i18next for language change",
+        "Worked with GraphQL",
+        "Developed admin panel using Next.js"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-master",
+      "institution": "Azerbaijan State Oil and Industry University (SABAH groups)",
+      "degree": "Master - Artificial Intelligence",
+      "period": "Sep. 2023 - Jul 2025",
+      "location": "Baku, Azerbaijan",
+      "gpa": "89"
+    },
+    {
+      "id": "edu-bachelor",
+      "institution": "Azerbaijan State Oil and Industry University (ASOIU) & Georgia State University (GSU) / Robinson Business School",
+      "degree": "Bachelor of Business Administration (BBA) - System Engineering",
+      "period": "Mar. 2019 - Aug. 2023",
+      "location": "Baku, Azerbaijan",
+      "gpa": "95 (4.0)"
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "sk-frontend",
+      "label": "Frontend & UI",
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS",
+        "SASS",
+        "React.js",
+        "Next.js",
+        "jQuery"
+      ]
+    },
+    {
+      "id": "sk-state-mobile",
+      "label": "Mobile, State & Testing",
+      "items": [
+        "React Native",
+        "Redux",
+        "Redux Toolkit",
+        "MobX",
+        "Apollo",
+        "Cypress",
+        "Jest",
+        "Strapi"
+      ]
+    },
+    {
+      "id": "sk-backend",
+      "label": "Backend & Data",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "REST APIs",
+        "GraphQL"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "id": "lang-en",
+      "name": "English",
+      "level": "Fluent / Professional"
+    },
+    {
+      "id": "lang-az",
+      "name": "Azerbaijani",
+      "level": "Native"
+    },
+    {
+      "id": "lang-tr",
+      "name": "Turkish",
+      "level": "Fluent"
+    }
+  ],
+  "osConfig": {
+    "osName": "MURAD-OS",
+    "version": "98.26 Neo",
+    "wallpaper": "teal98",
+    "neoMode": true,
+    "crtScanlines": true,
+    "bootScreenEnabled": true,
+    "dosMotd": "Welcome to MURAD-OS 98 Shell. Type 'help' for commands or 'open projects' to launch Explorer.",
+    "defaultSynthTrack": 0,
+    "startMenuGreeting": "Murad Bayramov · Baku, AZ"
+  },
+  "updatedAt": "2026-12-07T05:56:15.597Z"
+}
