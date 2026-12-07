@@ -1,0 +1,15 @@
+export type {
+  IAuthSession,
+  IContactMessage,
+  IEducationItem,
+  IExperienceItem,
+  ILanguageItem,
+  IOsConfig,
+  IPortfolioData,
+  IProfileData,
+  IProjectItem,
+  ISkillGroup,
+  ProjectCategory,
+  ProjectStatus,
+  WallpaperPreset,
+} from "./portfolio";

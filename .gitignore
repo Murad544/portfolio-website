@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env
+.env*.local
+data/portfolio.json
+data/messages.json
+data/auth.json
+.DS_Store
+next-env.d.ts

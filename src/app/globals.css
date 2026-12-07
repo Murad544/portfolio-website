@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --win98-face: #c0c0c0;
+    --win98-face-alt: #d4d0c8;
+    --win98-light: #ffffff;
+    --win98-highlight: #dfdfdf;
+    --win98-shadow: #808080;
+    --win98-dark: #404040;
+    --win98-black: #0a0a0a;
+    --win98-title-active-a: #000080;
+    --win98-title-active-b: #1084d0;
+    --win98-title-inactive-a: #808080;
+    --win98-title-inactive-b: #b5b5b5;
+    --win98-teal: #008080;
+    --font-sans: "Space Grotesk", "MS Sans Serif", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", "Courier New", monospace;
+    --font-pixel: "VT323", "IBM Plex Mono", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select,
+  .selectable-text {
+    user-select: text;
+  }
+}
+
+/* Authentic Windows 98 3D Beveled Chrome Utilities */
+@layer components {
+  .win98-raised {
+    background-color: var(--win98-face);
+    border-top: 2px solid var(--win98-light);
+    border-left: 2px solid var(--win98-light);
+    border-right: 2px solid var(--win98-dark);
+    border-bottom: 2px solid var(--win98-dark);
+    box-shadow:
+      inset 1px 1px 0 var(--win98-highlight),
+      inset -1px -1px 0 var(--win98-shadow);
+  }
+
+  .win98-raised-sm {
+    background-color: var(--win98-face);
+    border-top: 1px solid var(--win98-light);
+    border-left: 1px solid var(--win98-light);
+    border-right: 1px solid var(--win98-dark);
+    border-bottom: 1px solid var(--win98-dark);
+    box-shadow:
+      inset 1px 1px 0 var(--win98-highlight),
+      inset -1px -1px 0 var(--win98-shadow);
+  }
+
+  .win98-sunken {
+    background-color: #ffffff;
+    border-top: 2px solid var(--win98-shadow);
+    border-left: 2px solid var(--win98-shadow);
+    border-right: 2px solid var(--win98-light);
+    border-bottom: 2px solid var(--win98-light);
+    box-shadow:
+      inset 1px 1px 0 var(--win98-dark),
+      inset -1px -1px 0 var(--win98-highlight);
+  }
+
+  .win98-sunken-dark {
+    background-color: #0b0e11;
+    border-top: 2px solid var(--win98-shadow);
+    border-left: 2px solid var(--win98-shadow);
+    border-right: 2px solid var(--win98-light);
+    border-bottom: 2px solid var(--win98-light);
+    box-shadow:
+      inset 1px 1px 0 var(--win98-dark),
+      inset -1px -1px 0 var(--win98-highlight);
+  }
+
+  .win98-btn {
+    background-color: var(--win98-face);
+    color: #111111;
+    border-top: 2px solid var(--win98-light);
+    border-left: 2px solid var(--win98-light);
+    border-right: 2px solid var(--win98-dark);
+    border-bottom: 2px solid var(--win98-dark);
+    box-shadow:
+      inset 1px 1px 0 var(--win98-highlight),
+      inset -1px -1px 0 var(--win98-shadow);
+    transition: transform 60ms ease;
+  }
+
+  .win98-btn:hover:not(:disabled) {
+    background-color: #cacaca;
+  }
+
+  .win98-btn:active:not(:disabled),
+  .win98-btn-pressed {
+    border-top: 2px solid var(--win98-dark);
+    border-left: 2px solid var(--win98-dark);
+    border-right: 2px solid var(--win98-light);
+    border-bottom: 2px solid var(--win98-light);
+    box-shadow:
+      inset 1px 1px 0 var(--win98-shadow),
+      inset -1px -1px 0 var(--win98-highlight);
+    padding-top: calc(var(--btn-py, 0px) + 1px);
+  }
+
+  .win98-btn:focus-visible {
+    outline: 1px dotted #000000;
+    outline-offset: -4px;
+  }
+
+  .win98-title-active {
+    background: linear-gradient(
+      90deg,
+      var(--win98-title-active-a) 0%,
+      var(--win98-title-active-b) 100%
+    );
+    color: #ffffff;
+  }
+
+  .win98-title-inactive {
+    background: linear-gradient(
+      90deg,
+      var(--win98-title-inactive-a) 0%,
+      var(--win98-title-inactive-b) 100%
+    );
+    color: #dfdfdf;
+  }
+
+  .win98-neo-window {
+    box-shadow:
+      0 18px 45px rgba(0, 0, 0, 0.38),
+      0 2px 6px rgba(0, 0, 0, 0.25),
+      inset 1px 1px 0 var(--win98-highlight),
+      inset -1px -1px 0 var(--win98-shadow);
+  }
+
+  .win98-classic-window {
+    box-shadow:
+      2px 2px 0 rgba(0, 0, 0, 0.35),
+      inset 1px 1px 0 var(--win98-highlight),
+      inset -1px -1px 0 var(--win98-shadow);
+  }
+}
+
+/* Subtle CRT scanline overlay (pointer-events: none, minimal opacity for readability) */
+.crt-scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.05) 0px,
+    rgba(0, 0, 0, 0.05) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Classic Win98 Scrollbars */
+.win98-scroll::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.win98-scroll::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(#d4d0c8 0% 25%, #ffffff 0% 50%) 50% / 2px 2px;
+}
+
+.win98-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--win98-face);
+  border-top: 2px solid var(--win98-light);
+  border-left: 2px solid var(--win98-light);
+  border-right: 2px solid var(--win98-dark);
+  border-bottom: 2px solid var(--win98-dark);
+}
+
+.win98-scroll::-webkit-scrollbar-button {
+  background-color: var(--win98-face);
+  border-top: 2px solid var(--win98-light);
+  border-left: 2px solid var(--win98-light);
+  border-right: 2px solid var(--win98-dark);
+  border-bottom: 2px solid var(--win98-dark);
+  height: 16px;
+  width: 16px;
+}
+
+/* Wallpaper Presets */
+.wallpaper-teal98 {
+  background-color: #008080;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.14) 0%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+.wallpaper-slateNeo {
+  background-color: #2c3e50;
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(16, 132, 208, 0.22) 0%, transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+.wallpaper-vaporGrid {
+  background-color: #1c1230;
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(236, 72, 153, 0.25) 0%, transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(6, 182, 212, 0.2) 0%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.wallpaper-obsidian {
+  background-color: #101418;
+  background-image:
+    radial-gradient(circle at 30% 30%, rgba(16, 185, 129, 0.14) 0%, transparent 50%),
+    linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+.wallpaper-paper98 {
+  background-color: #d6cfc2;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.45) 0%, transparent 50%),
+    linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+.font-mono-retro {
+  font-family: var(--font-mono);
+}
+
+.font-pixel-retro {
+  font-family: var(--font-pixel);
+}
