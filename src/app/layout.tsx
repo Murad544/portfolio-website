@@ -8,12 +8,27 @@ export const metadata: Metadata = {
     "Interactive Neo-Win98 / Minimalist Retro OS personal portfolio of Murad Bayramov — Front End & Full Stack Engineer.",
   metadataBase: new URL("https://murad-dev.com"),
   openGraph: {
-    title: "MURAD-OS 98 — Murad Bayramov",
+    title: "MURAD-OS 98 — Murad Bayramov | Front End Engineer",
     description:
       "Interactive Neo-Win98 personal portfolio featuring a draggable window manager, MS-DOS prompt, and Web Audio lo-fi synth.",
     url: "https://murad-dev.com",
     siteName: "MURAD-OS 98",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "MURAD-OS 98 — Murad Bayramov Interactive Retro OS Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MURAD-OS 98 — Murad Bayramov | Front End Engineer",
+    description:
+      "Interactive Neo-Win98 personal portfolio featuring a draggable window manager, MS-DOS prompt, and Web Audio lo-fi synth.",
+    images: ["/og-image.png"],
   },
 };
 
